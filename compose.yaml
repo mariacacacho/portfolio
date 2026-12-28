@@ -9,3 +9,8 @@ services:
     ports:
       - "3009:3009"
     restart: unless-stopped
+    # Techo de RAM para que el contenedor nunca se coma la memoria del NAS
+    mem_limit: 256m
+    memswap_limit: 256m
+    environment:
+      NODE_OPTIONS: --max-old-space-size=160
